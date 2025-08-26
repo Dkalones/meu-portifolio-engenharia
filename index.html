@@ -1,0 +1,740 @@
+<html lang="pt-BR">
+<head>
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Teste ESG - Práticas Sustentáveis</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+/>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body, html {
+    margin: 0;
+    height: 100%;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #2a7fbd, #4caf50);
+    color: #1b2a3a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    display: flex;
+    flex-direction: column;
+  }
+  #app {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  header {
+    background: rgba(255 255 255 / 0.15);
+    color: white;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    backdrop-filter: saturate(180%) blur(10px);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+  }
+  header i {
+    font-size: 24px;
+  }
+  header h1 {
+    font-weight: 700;
+    font-size: 20px;
+    margin: 0;
+    flex: 1;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+  main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px 20px 100px 20px;
+  }
+  .subtitle {
+    font-weight: 600;
+    font-size: 14px;
+    color: #d0f0d0;
+    margin-top: 4px;
+    margin-bottom: 24px;
+    text-align: center;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+  .progress-container {
+    background: rgba(255 255 255 / 0.3);
+    border-radius: 12px;
+    height: 12px;
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 32px;
+    box-shadow: inset 0 0 6px rgba(0,0,0,0.1);
+  }
+  .progress-bar {
+    height: 12px;
+    background: #a8e6a1;
+    width: 0%;
+    border-radius: 12px 0 0 12px;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 8px #a8e6a1aa;
+  }
+  .question-section {
+    background: rgba(255 255 255 / 0.9);
+    border-radius: 16px;
+    padding: 24px 20px;
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.1);
+    margin-bottom: 32px;
+    color: #1b2a3a;
+  }
+  .question-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .question-header i {
+    font-size: 32px;
+    color: #4caf50;
+    flex-shrink: 0;
+    filter: drop-shadow(0 1px 1px rgba(0,0,0,0.1));
+  }
+  .question-header h2 {
+    font-weight: 700;
+    font-size: 20px;
+    margin: 0;
+    color: #1b2a3a;
+  }
+  .question-text {
+    font-weight: 500;
+    font-size: 16px;
+    margin-bottom: 28px;
+    color: #2e3a4a;
+    line-height: 1.3;
+  }
+  .likert-scale {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .likert-option {
+    background: #d0f0d0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #2e5d2e;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    border: 2px solid transparent;
+    box-shadow: 0 0 4px #a8e6a1aa;
+    display: flex;
+    align-items: center;
+  }
+  .likert-option:hover,
+  .likert-option:focus {
+    background: #a8e6a1;
+    color: #1b2a3a;
+    outline: none;
+    box-shadow: 0 0 8px #7bc67b;
+  }
+  .likert-option.selected {
+    background: #4caf50;
+    color: white;
+    border-color: #2e7d32;
+    box-shadow: 0 0 12px #4caf50cc;
+  }
+  .likert-option input[type="radio"] {
+    margin-right: 12px;
+    accent-color: #2e7d32;
+    cursor: pointer;
+  }
+  .reminder-section {
+    background: rgba(255 255 255 / 0.9);
+    border-radius: 16px;
+    padding: 20px 24px;
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.1);
+    margin-bottom: 32px;
+    color: #1b2a3a;
+    font-weight: 600;
+    font-size: 18px;
+    text-align: center;
+  }
+  footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255 255 255 / 0.9);
+    border-top: 1px solid #a8e6a1;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 -2px 12px rgb(0 0 0 / 0.1);
+    backdrop-filter: saturate(180%) blur(10px);
+  }
+  button {
+    flex: 1;
+    background: #4caf50;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 14px 0;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 8px #4caf50cc;
+  }
+  button:disabled {
+    background: #a8e6a1;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+  button:hover:not(:disabled),
+  button:focus:not(:disabled) {
+    background: #388e3c;
+    outline: none;
+    box-shadow: 0 6px 14px #388e3ccc;
+  }
+  /* Scrollbar for main */
+  main::-webkit-scrollbar {
+    width: 8px;
+  }
+  main::-webkit-scrollbar-track {
+    background: rgba(255 255 255 / 0.3);
+    border-radius: 8px;
+  }
+  main::-webkit-scrollbar-thumb {
+    background: #81c784;
+    border-radius: 8px;
+  }
+  /* Summary circular progress */
+  .summary-section {
+    background: rgba(255 255 255 / 0.95);
+    border-radius: 16px;
+    padding: 24px 20px;
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.1);
+    color: #1b2a3a;
+    text-align: center;
+  }
+  .summary-section h2 {
+    font-weight: 700;
+    font-size: 22px;
+    margin-bottom: 24px;
+  }
+  .circular-progress-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .circular-progress {
+    position: relative;
+    width: 120px;
+    height: 120px;
+  }
+  .circular-progress svg {
+    transform: rotate(-90deg);
+    width: 120px;
+    height: 120px;
+  }
+  .circular-progress circle {
+    fill: none;
+    stroke-width: 12;
+    stroke-linecap: round;
+  }
+  .circular-progress .bg {
+    stroke: #ddd;
+  }
+  .circular-progress .progress {
+    stroke: url(#grad);
+    stroke-dasharray: 339.292; /* 2 * PI * 54 */
+    stroke-dashoffset: 339.292;
+    transition: stroke-dashoffset 1s ease-out;
+  }
+  .circular-progress .label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-weight: 700;
+    font-size: 20px;
+    color: #2e5d2e;
+  }
+  .circular-progress .title {
+    margin-top: 8px;
+    font-weight: 600;
+    font-size: 16px;
+    color: #2e5d2e;
+    text-align: center;
+  }
+  /* Icons for titles */
+  .title.environmental::after {
+    content: " 🌱";
+  }
+  .title.social::after {
+    content: " 🤝";
+  }
+  .title.governance::after {
+    content: " 🏛️";
+  }
+  /* Menu screen */
+  #menu-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    color: white;
+    text-align: center;
+  }
+  #menu-screen h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  }
+  #menu-screen p {
+    font-size: 18px;
+    margin-bottom: 32px;
+    max-width: 320px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+  #start-btn {
+    background: #4caf50;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-weight: 700;
+    font-size: 18px;
+    padding: 16px 48px;
+    cursor: pointer;
+    box-shadow: 0 6px 12px #4caf50cc;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  #start-btn:hover,
+  #start-btn:focus {
+    background: #388e3c;
+    outline: none;
+    box-shadow: 0 8px 16px #388e3ccc;
+  }
+  /* Responsive */
+  @media (max-width: 400px) {
+    header h1 {
+      font-size: 18px;
+    }
+    .question-header h2 {
+      font-size: 18px;
+    }
+    .question-text {
+      font-size: 14px;
+    }
+    .likert-option {
+      font-size: 13px;
+      padding: 12px 14px;
+    }
+    button, #start-btn {
+      font-size: 16px;
+      padding: 14px 0;
+    }
+    .circular-progress-container {
+      gap: 16px;
+    }
+    .circular-progress {
+      width: 100px;
+      height: 100px;
+    }
+    .circular-progress .label {
+      font-size: 18px;
+    }
+    .circular-progress .title {
+      font-size: 14px;
+    }
+    #menu-screen h2 {
+      font-size: 24px;
+    }
+    #menu-screen p {
+      font-size: 16px;
+    }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header role="banner" aria-label="Cabeçalho do teste ESG">
+    <i class="fas fa-seedling" aria-hidden="true"></i>
+    <h1>Teste ESG - Práticas Sustentáveis</h1>
+  </header>
+  <main>
+    <!-- Menu Screen -->
+    <section id="menu-screen" role="main" aria-label="Tela inicial do teste ESG">
+      <h2>Iniciativa da Professora Maria das Vitórias</h2>
+      <p>Participe do questionário gratuito sobre práticas ESG (Ambiental, Social e Governança) e descubra seu perfil sustentável.</p>
+      <button id="start-btn" aria-label="Iniciar Teste">Iniciar Teste</button>
+    </section>
+
+    <!-- Reminder Screen -->
+    <section id="reminder-screen" role="alert" aria-live="assertive" style="display:none;">
+      <div class="reminder-section" id="reminder-message"></div>
+      <button id="reminder-next-btn" aria-label="Continuar para a próxima seção">Continuar</button>
+    </section>
+
+    <!-- Questionnaire Screen -->
+    <section id="questionnaire-screen" role="form" aria-labelledby="question-label" style="display:none;">
+      <div class="subtitle" aria-live="polite" aria-atomic="true">Questionário gratuito e interativo sobre práticas ESG</div>
+      <div class="progress-container" aria-label="Barra de progresso do questionário">
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="21" aria-valuenow="1" style="width:4.76%"></div>
+      </div>
+      <section class="question-section" id="question-section">
+        <div class="question-header" id="question-header">
+          <i class="fas fa-globe-americas" aria-hidden="true"></i>
+          <h2 id="question-label">Questão <span id="current-question">1</span> de 21</h2>
+        </div>
+        <p class="question-text" id="question-text"></p>
+        <form class="likert-scale" role="radiogroup" aria-describedby="question-text" aria-labelledby="question-label" id="likert-form" tabindex="0">
+          <!-- Options inserted by JS -->
+        </form>
+      </section>
+    </section>
+
+    <!-- Summary Screen -->
+<section class="summary-section" id="summary-section" style="display:none;" role="region" aria-label="Resumo do desempenho ESG">
+  <h2>Resumo do seu desempenho ESG</h2>
+  <div class="circular-progress-container" style="display:flex; justify-content:center; gap:40px; flex-wrap:wrap;">
+    <div id="chart-env" style="width:250px;"></div>
+    <div id="chart-soc" style="width:250px;"></div>
+    <div id="chart-gov" style="width:250px;"></div>
+  </div>
+</section>
+
+  </main>
+  <footer style="display:none;" id="footer">
+    <button id="prev-btn" disabled aria-label="Pergunta anterior"><i class="fas fa-chevron-left" aria-hidden="true"></i> Anterior</button>
+    <button id="next-btn" aria-label="Próxima pergunta">Próxima <i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+  </footer>
+</div>
+<script>
+  const questions = [
+    { text: "Eu apoio ativamente iniciativas que reduzem o impacto ambiental.", category: "environmental" },
+    { text: "Minha empresa adota práticas sociais responsáveis com seus colaboradores.", category: "social" },
+    { text: "A transparência na governança é essencial para a confiança dos stakeholders.", category: "governance" },
+    { text: "Eu busco reduzir o consumo de recursos naturais no meu dia a dia.", category: "environmental" },
+    { text: "A diversidade e inclusão são prioridades nas organizações que apoio.", category: "social" },
+    { text: "A gestão ambiental é uma prioridade nas decisões da minha empresa.", category: "environmental" },
+    { text: "Eu participo de ações comunitárias que promovem justiça social.", category: "social" },
+    { text: "A ética e a responsabilidade são pilares da governança corporativa.", category: "governance" },
+    { text: "Eu incentivo o uso de energias renováveis sempre que possível.", category: "environmental" },
+    { text: "A saúde e segurança dos trabalhadores são respeitadas na minha empresa.", category: "social" },
+    { text: "A governança deve garantir a sustentabilidade a longo prazo.", category: "governance" },
+    { text: "Eu evito produtos que causam danos ambientais significativos.", category: "environmental" },
+    { text: "A responsabilidade social deve ir além do cumprimento legal.", category: "social" },
+    { text: "A transparência nas decisões corporativas aumenta minha confiança.", category: "governance" },
+    { text: "Eu apoio políticas que promovem a conservação da biodiversidade.", category: "environmental" },
+    { text: "A igualdade de oportunidades é fundamental para o desenvolvimento social.", category: "social" },
+    { text: "A governança deve incluir a participação dos colaboradores.", category: "governance" },
+    { text: "Eu me esforço para minimizar o desperdício e reciclar materiais.", category: "environmental" },
+    { text: "A responsabilidade social corporativa impacta positivamente a comunidade.", category: "social" },
+    { text: "A governança eficaz é essencial para o sucesso sustentável das empresas.", category: "governance" }
+  ];
+
+  const likertOptions = [
+    { label: "Concordo totalmente", value: 5 },
+    { label: "Concordo", value: 4 },
+    { label: "Neutro", value: 3 },
+    { label: "Discordo", value: 2 },
+    { label: "Discordo totalmente", value: 1 }
+  ];
+
+  const sectionReminders = {
+    environmental: "As próximas questões são sobre Ambiental 🌱",
+    social: "As próximas questões são sobre Social 🤝",
+    governance: "As próximas questões são sobre Governança 🏛️"
+  };
+
+  let currentQuestionIndex = 0;
+  const totalQuestions = questions.length;
+
+  const menuScreen = document.getElementById('menu-screen');
+  const reminderScreen = document.getElementById('reminder-screen');
+  const reminderMessage = document.getElementById('reminder-message');
+  const reminderNextBtn = document.getElementById('reminder-next-btn');
+  const questionnaireScreen = document.getElementById('questionnaire-screen');
+  const summarySection = document.getElementById('summary-section');
+  const questionTextEl = document.getElementById('question-text');
+  const currentQuestionEl = document.getElementById('current-question');
+  const progressBar = document.querySelector('.progress-bar');
+  const likertForm = document.getElementById('likert-form');
+  const prevBtn = document.getElementById('prev-btn');
+  const nextBtn = document.getElementById('next-btn');
+  const footer = document.getElementById('footer');
+  const questionHeaderIcon = document.querySelector('.question-header i');
+
+  // Store answers as array of numbers (1-5), null if unanswered
+  const answers = new Array(totalQuestions).fill(null);
+
+  // Track last shown section for reminder
+  let lastSection = null;
+
+  // Initialize Likert options in form
+  function createLikertOptions() {
+    likertForm.innerHTML = '';
+    likertOptions.forEach((opt, idx) => {
+      const id = `option-${idx}`;
+      const label = document.createElement('label');
+      label.className = 'likert-option';
+      label.setAttribute('tabindex', '0');
+      label.setAttribute('role', 'radio');
+      label.setAttribute('aria-checked', 'false');
+      label.setAttribute('aria-label', opt.label);
+      label.dataset.value = opt.value;
+
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'likert';
+      input.id = id;
+      input.value = opt.value;
+      input.tabIndex = -1;
+
+      label.appendChild(input);
+      label.appendChild(document.createTextNode(opt.label));
+      likertForm.appendChild(label);
+
+      // Click and keyboard handlers
+      label.addEventListener('click', () => {
+        selectOption(idx);
+      });
+      label.addEventListener('keydown', e => {
+        if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          selectOption(idx);
+        } else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          let nextIdx = (idx + 1) % likertOptions.length;
+          likertForm.children[nextIdx].focus();
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          let prevIdx = (idx - 1 + likertOptions.length) % likertOptions.length;
+          likertForm.children[prevIdx].focus();
+        }
+      });
+    });
+  }
+
+  function updateQuestion() {
+    const question = questions[currentQuestionIndex];
+    questionTextEl.textContent = question.text;
+    currentQuestionEl.textContent = currentQuestionIndex + 1;
+    progressBar.style.width = ((currentQuestionIndex + 1) / totalQuestions) * 100 + '%';
+    progressBar.setAttribute('aria-valuenow', currentQuestionIndex + 1);
+
+    // Update icon based on category
+    switch (question.category) {
+      case 'environmental':
+        questionHeaderIcon.className = 'fas fa-seedling';
+        questionHeaderIcon.setAttribute('aria-label', 'Ambiental');
+        break;
+      case 'social':
+        questionHeaderIcon.className = 'fas fa-hands-helping';
+        questionHeaderIcon.setAttribute('aria-label', 'Social');
+        break;
+      case 'governance':
+        questionHeaderIcon.className = 'fas fa-landmark';
+        questionHeaderIcon.setAttribute('aria-label', 'Governança');
+        break;
+      default:
+        questionHeaderIcon.className = 'fas fa-question-circle';
+        questionHeaderIcon.setAttribute('aria-label', 'Pergunta');
+    }
+
+    // Reset selection
+    Array.from(likertForm.children).forEach(label => {
+      label.classList.remove('selected');
+      label.setAttribute('aria-checked', 'false');
+      label.querySelector('input').checked = false;
+      label.tabIndex = -1;
+    });
+
+    // If answer exists, select it
+    if (answers[currentQuestionIndex] !== null) {
+      const val = answers[currentQuestionIndex];
+      Array.from(likertForm.children).forEach(label => {
+        if (parseInt(label.dataset.value) === val) {
+          label.classList.add('selected');
+          label.setAttribute('aria-checked', 'true');
+          label.querySelector('input').checked = true;
+          label.tabIndex = 0;
+          label.focus();
+        }
+      });
+    } else {
+      // No answer, first option tabbable
+      likertForm.children[0].tabIndex = 0;
+      likertForm.children[0].focus();
+    }
+
+    // Disable prev button on first question
+    prevBtn.disabled = currentQuestionIndex === 0;
+
+    // Change next button text on last question
+    if (currentQuestionIndex === totalQuestions - 1) {
+      nextBtn.textContent = 'Finalizar';
+      nextBtn.setAttribute('aria-label', 'Finalizar questionário');
+    } else {
+      nextBtn.innerHTML = 'Próxima <i class="fas fa-chevron-right" aria-hidden="true"></i>';
+      nextBtn.setAttribute('aria-label', 'Próxima pergunta');
+    }
+  }
+
+  function selectOption(selectedIdx) {
+    Array.from(likertForm.children).forEach((label, i) => {
+      if (i === selectedIdx) {
+        label.classList.add('selected');
+        label.setAttribute('aria-checked', 'true');
+        label.querySelector('input').checked = true;
+        label.tabIndex = 0;
+        label.focus();
+        answers[currentQuestionIndex] = parseInt(label.dataset.value);
+      } else {
+        label.classList.remove('selected');
+        label.setAttribute('aria-checked', 'false');
+        label.querySelector('input').checked = false;
+        label.tabIndex = -1;
+      }
+    });
+  }
+
+  function checkSectionReminder(nextIndex) {
+  if (nextIndex >= totalQuestions) return false;
+
+  const nextSection = questions[nextIndex].category;
+
+  // Só retorna true se a próxima categoria for diferente da última
+  // Não atualiza lastSection aqui
+  if (nextSection !== lastSection) {
+    return true;
+  }
+  return false;
+}
+
+
+  prevBtn.addEventListener('click', () => {
+    if (currentQuestionIndex > 0) {
+      currentQuestionIndex--;
+      updateQuestion();
+    }
+  });
+
+nextBtn.addEventListener('click', () => {
+  if (answers[currentQuestionIndex] === null) {
+    alert('Por favor, selecione uma opção para continuar.');
+    return;
+  }
+  const nextIndex = currentQuestionIndex + 1;
+  if (checkSectionReminder(nextIndex)) {
+    // Show reminder screen
+    questionnaireScreen.style.display = 'none';
+    footer.style.display = 'none';
+    reminderMessage.textContent = sectionReminders[lastSection];
+    reminderScreen.style.display = 'block';
+    reminderNextBtn.focus();
+  } else {
+    if (nextIndex < totalQuestions) {
+      currentQuestionIndex = nextIndex;
+      updateQuestion();
+    } else {
+      showSummary();
+    }
+  }
+});
+
+
+  reminderNextBtn.addEventListener('click', () => {
+    reminderScreen.style.display = 'none';
+    questionnaireScreen.style.display = 'block';
+    footer.style.display = 'flex';
+    currentQuestionIndex++;
+    updateQuestion();
+  });
+
+  function showSummary() {
+  questionnaireScreen.style.display = 'none';
+  summarySection.style.display = 'block';
+  footer.style.display = 'none';
+
+  // Calcula a soma e quantidade de respostas por categoria
+  const scores = { environmental: 0, social: 0, governance: 0 };
+  const counts = { environmental: 0, social: 0, governance: 0 };
+
+  questions.forEach((q, i) => {
+    if (answers[i] !== null) {
+      scores[q.category] += answers[i];
+      counts[q.category]++;
+    }
+  });
+
+  // Calcula médias
+  const avgScores = {
+    environmental: counts.environmental ? scores.environmental / counts.environmental : 0,
+    social: counts.social ? scores.social / counts.social : 0,
+    governance: counts.governance ? scores.governance / counts.governance : 0
+  };
+
+  // Converte média Likert para porcentagem (0-100)
+  const toPercent = val => ((val - 1) / 4) * 100;
+
+  // Renderiza gráficos radiais com cores específicas
+  renderGauge("chart-env", toPercent(avgScores.environmental), "Ambiental 🌱");
+  renderGauge("chart-soc", toPercent(avgScores.social), "Social 🤝");
+  renderGauge("chart-gov", toPercent(avgScores.governance), "Governança 🏛️");
+}
+
+function renderGauge(id, value, label) {
+  // Mapa de cores por categoria
+  const colorsMap = {
+    "Ambiental 🌱": "#4caf50",
+    "Social 🤝": "#2196f3",
+    "Governança 🏛️": "#ff9800"
+  };
+
+  const options = {
+    chart: { type: 'radialBar', height: 250 },
+    series: [value],
+    labels: [label],
+    plotOptions: {
+      radialBar: {
+        startAngle: -90,
+        endAngle: 90,
+        hollow: { size: "50%" },
+        track: { background: "#eee", strokeWidth: "100%" },
+        dataLabels: {
+          name: { fontSize: "16px", offsetY: 60 },
+          value: { formatter: val => parseInt(val) + "%", fontSize: "22px", offsetY: -10 }
+        }
+      }
+    },
+    fill: { colors: [colorsMap[label]] } // Cor específica da categoria
+  };
+
+  new ApexCharts(document.querySelector("#" + id), options).render();
+}
+
+  // Start button handler
+  document.getElementById('start-btn').addEventListener('click', () => {
+    menuScreen.style.display = 'none';
+    reminderScreen.style.display = 'block';
+    reminderMessage.textContent = sectionReminders['environmental'];
+    reminderNextBtn.focus();
+    lastSection = null;
+  });
+
+  // Initialize Likert options on load
+  createLikertOptions();
+</script>
+</body>
+</html>
